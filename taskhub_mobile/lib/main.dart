@@ -9,15 +9,16 @@ import 'package:taskhub_mobile/shared/bottom_navigator/bottom_navigator.dart';
 import 'package:taskhub_mobile/themes/app_theme.dart';
 import 'package:taskhub_mobile/themes/theme_controller.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  final controller = ThemeController();
-  await controller.load();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]).then((
     _,
   ) {
     runApp(
-      ChangeNotifierProvider.value(value: controller, child: const MyApp()),
+      ChangeNotifierProvider(
+        create: (_) => ThemeController()..load(),
+        child: const MyApp(),
+      ),
     );
   });
 }
@@ -58,7 +59,10 @@ class MyApp extends StatelessWidget {
                     Color.fromRGBO(22, 37, 86, 1),
                     Color.fromRGBO(28, 57, 142, 1),
                   ]
-                  : const [Colors.white, Colors.lightBlue],
+                  : const [
+                    Color.fromARGB(255, 239, 245, 255),
+                    Color.fromARGB(255, 202, 238, 255),
+                  ],
         );
 
         return DecoratedBox(

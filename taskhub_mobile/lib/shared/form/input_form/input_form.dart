@@ -5,6 +5,7 @@ class InputForm extends StatefulWidget {
   final String hintText;
   final TextEditingController controlerText;
   final bool isPassword;
+  final bool isEmail;
 
   const InputForm({
     super.key,
@@ -12,6 +13,7 @@ class InputForm extends StatefulWidget {
     required this.hintText,
     required this.controlerText,
     this.isPassword = false,
+    this.isEmail = false,
   });
 
   @override
@@ -29,6 +31,13 @@ class _InputFormState extends State<InputForm> {
     }
   }
 
+  String? _emailValidator(String? value) {
+    if (value == null || value.isEmpty) return "Digite seu e-mail";
+    const pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$';
+    if (!RegExp(pattern).hasMatch(value)) return "E-mail inválido";
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -42,6 +51,11 @@ class _InputFormState extends State<InputForm> {
         TextFormField(
           controller: widget.controlerText,
           obscureText: _obscureText,
+          keyboardType:
+              widget.isEmail ? TextInputType.emailAddress : TextInputType.text,
+          autocorrect: !widget.isEmail,
+          enableSuggestions: !widget.isEmail,
+          validator: widget.isEmail ? _emailValidator : null,
           decoration: InputDecoration(
             border: const OutlineInputBorder(),
             hintText: widget.hintText,

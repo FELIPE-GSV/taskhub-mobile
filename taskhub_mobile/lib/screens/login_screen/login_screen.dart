@@ -1,6 +1,3 @@
-import 'dart:js_interop';
-
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:taskhub_mobile/helpers/helpers.dart';
 import 'package:taskhub_mobile/services/authentication/authentication.dart';
@@ -78,10 +75,9 @@ class _LoginScreenState extends State<LoginScreen> {
             Navigator.of(context).pushNamed('/home');
           }
         })
-        .catchError((e) {
+        .catchError((error) {
           _removeOverlay();
-          print(e);
-          // ShowToast().toastWarning(context, error["detail"]);
+          ShowToast().toastWarning(context, error);
         });
   }
 
